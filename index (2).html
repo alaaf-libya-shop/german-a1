@@ -1,0 +1,992 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E5A800"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"></head><body>
+<title>اللغة الألمانية A1.1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: a single narrow column, like a pocket phrasebook. Lessons are a real sequence, so they are numbered.
+   Palette: ink on cool paper, gold only for progress and pronunciation. */
+:root{
+  --bg:#F3F5F7; --surface:#FFFFFF; --ink:#16202B; --muted:#566373; --line:#D9DFE5;
+  --accent:#E5A800; --ph:#8A5A00; --btn:#16202B; --btn-ink:#FFFFFF;
+  --good:#1E7A4F; --good-bg:#E3F3EA; --bad:#B3261E; --bad-bg:#FBE7E5;
+  --font-ar:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --font-de:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E141A; --surface:#17202A; --ink:#E9EEF3; --muted:#9AA7B5; --line:#2A3541;
+    --accent:#F2B829; --ph:#F2B829; --btn:#E9EEF3; --btn-ink:#0E141A;
+    --good:#5CC48F; --good-bg:#14301F; --bad:#F2877F; --bad-bg:#3A1A18; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E141A; --surface:#17202A; --ink:#E9EEF3; --muted:#9AA7B5; --line:#2A3541;
+  --accent:#F2B829; --ph:#F2B829; --btn:#E9EEF3; --btn-ink:#0E141A;
+  --good:#5CC48F; --good-bg:#14301F; --bad:#F2877F; --bad-bg:#3A1A18; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--font-ar); font-size:16px; line-height:1.7;
+  padding-block:20px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+#app{max-width:640px;margin-inline:auto;min-width:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.de-inline{font-family:var(--font-de);font-weight:600;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.eyebrow{font-size:14px;color:var(--muted);letter-spacing:.02em;margin:8px 0 0}
+h1{font-size:38px;line-height:1.2;margin:4px 0 12px;font-weight:700;text-wrap:balance}
+h2{font-size:28px;line-height:1.25;margin:8px 0 8px;font-weight:700;text-wrap:balance}
+h3{font-size:18px;margin:28px 0 4px;font-weight:600}
+p{margin:0 0 12px}
+.lead{color:var(--muted);font-size:17px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:18px 0 6px}
+.bar>i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.barnote{font-size:14px;color:var(--muted);margin:0 0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;border:1.5px solid var(--btn);background:var(--btn);color:var(--btn-ink);font:600 16px var(--font-ar);cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.block{display:flex;width:100%}
+.stack{display:grid;gap:10px;margin-top:20px}
+.lessons{margin-top:28px;border-top:1px solid var(--line)}
+.lesson{display:grid;grid-template-columns:36px minmax(0,1fr) 24px;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.lesson .num{font:700 22px var(--font-de);color:var(--muted);text-align:center}
+.lesson.done .num{color:var(--good)}
+.lesson h3{margin:0;font-size:17px}
+.lesson p{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+.lesson svg{color:var(--muted)}
+.lesson.done svg{color:var(--good)}
+.foot{margin-top:28px;font-size:14px;color:var(--muted)}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--muted);text-decoration:none;font-size:15px}
+.rules{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.rules li{position:relative;padding-inline-start:20px}
+.rules li::before{content:"";position:absolute;inset-inline-start:0;top:.8em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.spk{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.spk:active{background:var(--line)}
+a.spk{text-decoration:none}
+.de{font:600 21px/1.35 var(--font-de);direction:ltr;text-align:right;unicode-bidi:isolate;overflow-wrap:anywhere}
+.sub{display:flex;flex-wrap:wrap;gap:0 12px;font-size:15px;line-height:1.6}
+.ph{color:var(--ph);font-weight:600}
+.ar{color:var(--muted)}
+.list{border-top:1px solid var(--line);margin-top:6px}
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);margin-top:4px}
+.qprompt{font-size:17px;color:var(--muted);margin:22px 0 0}
+.qbox{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 22px;min-height:64px}
+.qtext{font:700 30px/1.3 var(--font-ar);overflow-wrap:anywhere;min-width:0}
+.qtext.lat{font-family:var(--font-de);direction:ltr;text-align:right;unicode-bidi:isolate}
+.opt{display:block;width:100%;min-height:54px;padding:10px 16px;margin:0 0 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:500 18px var(--font-ar);text-align:right;cursor:pointer}
+.opt.lat{font-family:var(--font-de);font-weight:600;direction:ltr;text-align:right;unicode-bidi:isolate}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt.good{border-color:var(--good);background:var(--good-bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb{min-height:30px;font-weight:600;margin:4px 0 8px}
+.fb.good{color:var(--good)} .fb.bad{color:var(--bad)}
+.score{font:700 64px/1.1 var(--font-de);margin:14px 0 4px;direction:ltr;text-align:right}
+#toast{position:fixed;inset-inline:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:560px;margin-inline:auto;background:var(--btn);color:var(--btn-ink);padding:12px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+#toast.show{opacity:1}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+@media (min-width:520px){h1{font-size:46px}}
+
+/* ===== تحسينات المظهر ===== */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:6px;z-index:30;background:linear-gradient(90deg,#111 0 33.3%,#DD0000 33.3% 66.6%,#FFCE00 66.6%)}
+body{font-size:17px;line-height:1.85;padding-top:30px;background-image:radial-gradient(circle at 100% 0,rgba(229,168,0,.10),transparent 45%)}
+#app>*{animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+h1{font-size:40px;letter-spacing:-.01em}
+.eyebrow{display:inline-block;background:var(--accent);color:#16202B;font-weight:700;font-size:13px;padding:2px 12px;border-radius:99px;margin-top:10px}
+.lead{font-size:18px;line-height:1.9}
+h3{border-inline-start:4px solid var(--accent);padding-inline-start:10px;margin:32px 0 6px}
+.bar{height:12px;box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+.bar>i{background:linear-gradient(90deg,#E5A800,#F7D060)}
+.btn{min-height:56px;border-radius:16px;font-size:17px;box-shadow:0 4px 14px rgba(0,0,0,.14);transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{box-shadow:none;background:var(--surface)}
+.btn.share{gap:10px}
+.lessons{border-top:0;margin-top:22px}
+.lesson{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.05);transition:transform .12s}
+.lesson:active{transform:scale(.985)}
+.lesson .num{width:44px;height:44px;border-radius:14px;background:var(--bg);display:grid;place-items:center;font-size:22px}
+.lesson.done .num{background:var(--good-bg)}
+.lesson h3{border:0;padding:0;margin:0;font-size:18px}
+.wotd{background:linear-gradient(135deg,rgba(229,168,0,.18),rgba(229,168,0,.04));border:1px solid var(--accent);border-radius:18px;padding:12px 16px;margin:6px 0 18px}
+.wlabel{font-size:13px;font-weight:700;color:var(--ph)}
+.wotd .item{border:0;background:transparent;margin:0;padding:6px 0;box-shadow:none}
+.rules{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;gap:12px}
+.list{border-top:0;margin-top:10px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,.04);cursor:pointer}
+.item:active{background:var(--bg)}
+.spk{width:48px;height:48px;background:var(--accent);border-color:var(--accent);color:#16202B;box-shadow:0 2px 6px rgba(229,168,0,.35)}
+.spk:active{background:var(--accent);transform:scale(.92)}
+.de{font-size:22px}
+.sub{font-size:16px}
+.ph{font-size:17px}
+.qprompt{font-weight:600}
+.qbox{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin:10px 0 20px;min-height:84px}
+.opt{border-radius:16px;min-height:58px;font-size:19px;box-shadow:0 2px 6px rgba(0,0,0,.04);transition:transform .1s}
+.opt:active:not(:disabled){transform:scale(.98)}
+.opt.good{animation:pop .3s}
+.score{font-size:76px;color:var(--accent)}
+@media (prefers-reduced-motion: reduce){#app>*,.opt.good{animation:none!important}}
+.wbtn{display:inline-flex;align-items:center;gap:6px;font:600 15px var(--font-de);direction:ltr;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:2px 12px;min-height:34px;cursor:pointer}
+.wbtn:active{background:var(--line)}
+.lesson.review{border-color:var(--bad);margin-bottom:14px}
+.lesson.review .num{background:var(--bad-bg);color:var(--bad)}
+/* ===== مظهر ممتع ===== */
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tools{display:flex;gap:8px;margin-top:10px}
+.tbtn{min-width:44px;min-height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 16px var(--font-ar);cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.tbtn:active{transform:scale(.94)}
+.streak{display:inline-flex;gap:6px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-weight:600;font-size:15px;margin:0 0 10px}
+.hic{font-size:.9em}
+.more summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:50px;font-weight:600;color:var(--ph);background:var(--surface);border:1.5px dashed var(--accent);border-radius:14px;margin:0 0 10px}
+.more summary::-webkit-details-marker{display:none}
+.more[open]>summary{display:none}
+html[data-fs="l"] #app{zoom:1.12}
+html[data-fs="xl"] #app{zoom:1.25}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:25}
+.confetti i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+@media (prefers-reduced-motion: reduce){.confetti{display:none}}
+
+/* ===== المستوى الأول + غوته ===== */
+.item{grid-template-columns:48px minmax(0,1fr)}
+.lesson.goethe{margin-top:18px;border-color:var(--accent);background:linear-gradient(135deg,rgba(229,168,0,.16),transparent)}
+.lesson.goethe .num{background:var(--accent);color:#16202B}
+.gtext{background:var(--surface);border:1px dashed var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;font:500 18px/1.8 var(--font-de);direction:ltr;text-align:left;unicode-bidi:isolate;white-space:pre-line}
+.gst{font:700 22px/1.4 var(--font-de);direction:ltr;text-align:left;margin:6px 0 14px;unicode-bidi:isolate}
+.listen{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:10px 0 18px}
+.reveal{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:10px 0}
+.reveal .de{font-size:18px;font-weight:500;text-align:left;white-space:pre-line;margin-bottom:6px}
+.mtxt{font:500 19px/1.7 var(--font-de);direction:ltr;text-align:left;unicode-bidi:isolate;white-space:pre-line}
+.note{font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--accent);border-radius:14px;padding:10px 14px;margin:14px 0}
+.fine{font-size:14px;color:var(--muted)}
+
+</style>
+
+<div id="app" dir="rtl" lang="ar"></div>
+<div id="toast" dir="rtl" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- Content ---------- */
+var I=function(de,ph,ar,o){var x={de:de,ph:ph,ar:ar};if(o){for(var k in o)x[k]=o[k];}return x;};
+
+var AL=[["A","آ","Apfel","تفاحة"],["B","بيه","Brot","خبز"],["C","تسيه","Computer","حاسوب"],["D","ديه","Dusche","دُش"],["E","إيه","Essen","طعام"],["F","إف","Fisch","سمك"],["G","غيه","Garten","حديقة"],["H","هاه","Haus","بيت"],["I","إي","Insel","جزيرة"],["J","يوت","Jahr","سنة"],["K","كا","Kaffee","قهوة"],["L","إل","Lampe","مصباح"],["M","إم","Milch","حليب"],["N","إن","Nase","أنف"],["O","أو","Orange","برتقالة"],["P","پيه","Papier","ورق"],["Q","كو","Quelle","ينبوع"],["R","إر","Reis","أرز"],["S","إس","Sonne","شمس"],["T","تيه","Tisch","طاولة"],["U","أوو","Uhr","ساعة"],["V","فاو","Vater","أب"],["W","ڤيه","Wasser","ماء"],["X","إكس","Xylophon","إكسيلوفون"],["Y","إبسيلون","Yoga","يوغا"],["Z","تسِت","Zug","قطار"]];
+var LN={A:"Ah",B:"Beh",C:"Zeh",D:"Deh",E:"Eh",F:"Eff",G:"Geh",H:"Ha",I:"Ih",J:"Jot",K:"Ka",L:"Ell",M:"Emm",N:"Enn",O:"Oh",P:"Peh",Q:"Ku",R:"Err",S:"Ess",T:"Teh",U:"Uh",V:"Fau",W:"Weh",X:"Ix",Y:"Ypsilon",Z:"Zett"};
+var letters=AL.map(function(a){return I(a[0],a[1],a[3],{disp:a[0]+" "+a[0].toLowerCase(),ex:a[2],say:a[0],wsay:a[2]});});
+var specials=[
+ I("Ä","إيه مفتوحة","تفاحات (جمع)",{disp:"Ä ä",ex:"Äpfel",say:"Ä",wsay:"Äpfel",special:true}),
+ I("Ö","أو بتدوير الشفتين","زيت",{disp:"Ö ö",ex:"Öl",say:"Ö",wsay:"Öl",special:true}),
+ I("Ü","أوو بتدوير الشفتين","تمرين",{disp:"Ü ü",ex:"Übung",say:"Ü",wsay:"Übung",special:true}),
+ I("ß","س طويلة (إس-تسِت)","شارع",{disp:"ß",ex:"Straße",say:"Eszett",wsay:"Straße",special:true})
+];
+
+var DEF=[
+ {q:"de",a:"ar",prompt:"ما معنى هذه الكلمة؟"},
+ {q:"ar",a:"de",prompt:"كيف تقولها بالألمانية؟"},
+ {q:"de",a:"ph",prompt:"كيف تُنطق؟"}
+];
+
+var LESSONS=[
+{id:1,title:"الأبجدية",sub:"الحروف وأسماؤها وكلمة لكل حرف",
+ intro:"الألمانية تستعمل نفس حروف الإنجليزية الـ 26، وتزيد عليها أربعة حروف: {{ä ö ü ß}}. وهي تُنطق تقريباً كما تُكتب، فهذا أسهل من الإنجليزية. اضغط على الأيقونة لسماع كلمة كل حرف.",
+ rules:["حرف {{P}} غير موجود في العربية، وهو قريب من الباء بلا اهتزاز. وسأكتبه \"پ\" في أسماء الحروف فقط.","حرف {{W}} يُنطق \"ڤ\" كما في كلمة ڤيديو.","حرف {{V}} يُنطق غالباً \"ف\".","كل الأسماء في الألمانية تُكتب بحرف كبير في أولها."],
+ groups:[{title:"الحروف الأساسية",items:letters},{title:"الحروف الخاصة",items:specials}],
+ modes:[
+  {q:"de",a:"ph",prompt:"ما اسم هذا الحرف؟",filter:function(x){return !x.special;}},
+  {q:"ex",a:"de",prompt:"بأي حرف تبدأ هذه الكلمة؟",filter:function(x){return !x.special;}}
+ ]},
+{id:2,title:"أصوات الكلمات",sub:"ch وsch وei وie وغيرها",
+ intro:"بعض الحروف تتغير عند اجتماعها. احفظ هذه القواعد القليلة وستقرأ معظم الكلمات الألمانية.",
+ rules:["{{ch}} بعد a أو o أو u تُنطق \"خ\" (Buch)، وبعد غيرها \"ش\" خفيفة (ich).","{{sch}} تُنطق \"ش\" (Schule).","{{sp}} و{{st}} في بداية الكلمة تُنطقان \"شب\" و\"شت\" (Sport، Straße).","{{ei}} تُنطق \"آي\"، و{{ie}} تُنطق \"ي\" طويلة، و{{eu}} تُنطق \"ويْ\"، و{{au}} تُنطق \"آو\".","{{z}} تُنطق \"تس\"، و{{j}} تُنطق \"ي\"، و{{s}} قبل حرف متحرك تُنطق \"ز\"."],
+ groups:[{title:"كلمات للتدريب",items:[
+  I("Buch","بوخ","كتاب"),I("ich","إش","أنا"),I("Schule","شوله","مدرسة"),I("Sport","شبورت","رياضة"),I("Straße","شتراسه","شارع"),
+  I("nein","نآين","لا"),I("Brief","بريف","رسالة"),I("heute","هويته","اليوم"),I("Auto","آوتو","سيارة"),I("Zeit","تسآيت","وقت"),
+  I("Vater","فاتر","أب"),I("Wasser","ڤاسر","ماء"),I("Jahr","يار","سنة"),I("Sonne","زونه","شمس")
+ ]}],
+ modes:[
+  {q:"de",a:"ph",prompt:"كيف تُنطق هذه الكلمة؟"},
+  {q:"de",a:"ar",prompt:"ما معنى هذه الكلمة؟"}
+ ]},
+{id:3,title:"التحيات والتعريف بنفسك",sub:"Hallo وWie geht's وIch heiße",
+ intro:"أول ما تحتاجه في أي مقابلة أو مكالمة: أن تحيّي وتعرّف بنفسك.",
+ rules:["{{Guten Tag}} تُقال نهاراً، و{{Tschüss}} بين الأصدقاء، و{{Auf Wiedersehen}} في المواقف الرسمية.","للمخاطبة بين الأصدقاء تُستعمل {{du}}، وللمخاطبة الرسمية (مثل الشركات) تُستعمل {{Sie}}."],
+ groups:[
+  {title:"تحيات وكلمات مهذبة",items:[
+   I("Hallo","هالو","مرحباً"),I("Guten Morgen","غوتن مورغن","صباح الخير"),I("Guten Tag","غوتن تاغ","طاب يومك"),I("Guten Abend","غوتن آبند","مساء الخير"),
+   I("Gute Nacht","غوته نخت","تصبح على خير"),I("Auf Wiedersehen","آوف ڤيدرزيهن","إلى اللقاء"),I("Tschüss","تشوس","مع السلامة"),
+   I("Bitte","بيتّه","من فضلك / عفواً"),I("Danke","دانكه","شكراً"),I("Entschuldigung","إنتشولديغونغ","آسف / عفواً"),I("Ja","يا","نعم"),I("Nein","نآين","لا")
+  ]},
+  {title:"التعريف بنفسك",items:[
+   I("Wie geht's?","ڤي غيتس؟","كيف حالك؟"),I("Gut, danke.","غوت، دانكه","بخير، شكراً"),I("Und dir?","أونت دير؟","وأنت؟"),
+   I("Wie heißt du?","ڤي هايست دو؟","ما اسمك؟"),I("Ich heiße ...","إش هايسه ...","اسمي ..."),
+   I("Woher kommst du?","ڤوهير كومست دو؟","من أين أنت؟"),I("Ich komme aus Libyen.","إش كومّه آوس ليبيين","أنا من ليبيا"),
+   I("Freut mich.","فرويت ميش","تشرفت بمعرفتك"),I("Ich lerne Deutsch.","إش لِرنه دويتش","أنا أتعلم الألمانية")
+  ]}
+ ],modes:DEF},
+{id:4,title:"الأرقام",sub:"من 0 إلى 100",
+ intro:"الأرقام ضرورية للعمر والسعر والوقت والهاتف.",
+ rules:["من 13 إلى 19: الرقم ثم {{zehn}} (مثل {{dreizehn}} = 13).","في الأرقام المركبة تأتي الوحدة أولاً: {{einundzwanzig}} = \"واحد وعشرون\".","العشرات تنتهي غالباً بـ {{zig}} (مثل {{vierzig}} = 40)."],
+ groups:[
+  {title:"من 0 إلى 10",items:[I("null","نُل","0"),I("eins","آينس","1"),I("zwei","تسڤآي","2"),I("drei","درآي","3"),I("vier","فير","4"),I("fünf","فونف","5"),I("sechs","زِكس","6"),I("sieben","زيبن","7"),I("acht","أخت","8"),I("neun","نوين","9"),I("zehn","تسين","10")]},
+  {title:"من 11 إلى 20",items:[I("elf","إلف","11"),I("zwölf","تسڤولف","12"),I("dreizehn","درايتسين","13"),I("vierzehn","فيرتسين","14"),I("fünfzehn","فونفتسين","15"),I("sechzehn","زِشتسين","16"),I("siebzehn","زيبتسين","17"),I("achtzehn","أختتسين","18"),I("neunzehn","نوينتسين","19"),I("zwanzig","تسڤانتسيش","20")]},
+  {title:"العشرات",items:[I("dreißig","درآيسيش","30"),I("vierzig","فيرتسيش","40"),I("fünfzig","فونفتسيش","50"),I("sechzig","زِشتسيش","60"),I("siebzig","زيبتسيش","70"),I("achtzig","أختسيش","80"),I("neunzig","نوينتسيش","90"),I("hundert","هوندرت","100")]}
+ ],
+ modes:[
+  {q:"de",a:"ar",prompt:"ما قيمة هذا الرقم؟"},
+  {q:"ar",a:"de",prompt:"كيف يُكتب هذا الرقم بالألمانية؟"},
+  {q:"de",a:"ph",prompt:"كيف يُنطق هذا الرقم؟"}
+ ]},
+{id:5,title:"الأيام والأشهر",sub:"Montag وJanuar وغيرها",
+ intro:"تحتاجها لمواعيد المقابلات والامتحانات والتقديم.",
+ rules:["أيام الأسبوع كلها تنتهي بـ {{tag}} (يوم) ما عدا {{Mittwoch}}.","تُكتب أسماء الأيام والأشهر بحرف كبير."],
+ groups:[
+  {title:"أيام الأسبوع",items:[I("Montag","مونتاغ","الاثنين"),I("Dienstag","دينستاغ","الثلاثاء"),I("Mittwoch","ميتڤوخ","الأربعاء"),I("Donnerstag","دونرستاغ","الخميس"),I("Freitag","فرايتاغ","الجمعة"),I("Samstag","زامستاغ","السبت"),I("Sonntag","زونتاغ","الأحد")]},
+  {title:"الأشهر",items:[I("Januar","يانوار","يناير"),I("Februar","فيبرووار","فبراير"),I("März","ميرتس","مارس"),I("April","أبريل","أبريل"),I("Mai","مآي","مايو"),I("Juni","يوني","يونيو"),I("Juli","يولي","يوليو"),I("August","آوغوست","أغسطس"),I("September","زيبتيمبر","سبتمبر"),I("Oktober","أوكتوبر","أكتوبر"),I("November","نوڤيمبر","نوفمبر"),I("Dezember","ديتسيمبر","ديسمبر")]},
+  {title:"جمل",items:[I("Heute ist Montag.","هويته إست مونتاغ","اليوم الاثنين"),I("Morgen ist Dienstag.","مورغن إست دينستاغ","غداً الثلاثاء")]}
+ ],modes:DEF},
+{id:6,title:"der وdie وdas",sub:"أدوات التعريف وأجناس الأسماء",
+ intro:"في الألمانية لكل اسم جنس، ويُعرف من الأداة التي قبله. هذا أهم ما يتعثر فيه العرب، فتعلّم كل اسم مع أداته.",
+ rules:["{{der}} للمذكر، و{{die}} للمؤنث، و{{das}} للمحايد، و{{die}} أيضاً للجمع.","لا تحفظ الاسم وحده. احفظ {{der Tisch}} لا {{Tisch}} فقط.","الجنس في الألمانية لا يتبع المعنى دائماً، فاحفظه كما هو."],
+ groups:[{title:"أسماء مع أدواتها",items:[
+  I("der Mann","دير مان","الرجل",{noun:"Mann",art:"der"}),I("die Frau","دي فراو","المرأة",{noun:"Frau",art:"die"}),I("das Kind","داس كِند","الطفل",{noun:"Kind",art:"das"}),
+  I("der Tisch","دير تِش","الطاولة",{noun:"Tisch",art:"der"}),I("die Lampe","دي لامبه","المصباح",{noun:"Lampe",art:"die"}),I("das Buch","داس بوخ","الكتاب",{noun:"Buch",art:"das"}),
+  I("das Haus","داس هاوس","البيت",{noun:"Haus",art:"das"}),I("das Auto","داس آوتو","السيارة",{noun:"Auto",art:"das"}),I("der Apfel","دير أبفل","التفاحة",{noun:"Apfel",art:"der"}),
+  I("die Milch","دي ميلش","الحليب",{noun:"Milch",art:"die"}),I("das Wasser","داس ڤاسر","الماء",{noun:"Wasser",art:"das"}),I("die Schule","دي شوله","المدرسة",{noun:"Schule",art:"die"}),
+  I("der Computer","دير كومبيوتر","الحاسوب",{noun:"Computer",art:"der"})
+ ]}],
+ modes:[
+  {q:"noun",a:"art",fixed:["der","die","das"],prompt:"ما أداة التعريف المناسبة لهذا الاسم؟"},
+  {q:"de",a:"ar",prompt:"ما معنى هذه الكلمة؟"},
+  {q:"ar",a:"de",prompt:"كيف تقولها بالألمانية مع الأداة؟"}
+ ]},
+{id:7,title:"الضمائر وفعل sein",sub:"ich bin وdu bist وer ist",
+ intro:"فعل {{sein}} (يكون) هو أهم فعل في الألمانية. ستستعمله لتقول من أنت وماذا تعمل وكم عمرك.",
+ rules:["فعل {{sein}} غير منتظم، فاحفظ تصريفه كما هو.","{{Sie}} بحرف كبير تعني \"حضرتك\" في المخاطبة الرسمية، وبحرف صغير {{sie}} تعني \"هي\" أو \"هم\"."],
+ groups:[
+  {title:"التصريف",items:[
+   I("ich bin","إش بين","أنا (أكون)"),I("du bist","دو بِست","أنت"),I("er ist","إير إست","هو"),I("sie ist","زي إست","هي"),I("es ist","إس إست","هو / هي لغير العاقل"),
+   I("wir sind","ڤير زِند","نحن"),I("ihr seid","إير زآيت","أنتم (للأصدقاء)"),I("sie sind","زي زِند","هم"),I("Sie sind","زي زِند","حضرتك (رسمي)")
+  ]},
+  {title:"جمل",items:[
+   I("Ich bin Student.","إش بين شتودِنت","أنا طالب"),I("Ich bin aus Libyen.","إش بين آوس ليبيين","أنا من ليبيا"),
+   I("Er ist Koch.","إير إست كوخ","هو طباخ"),I("Wir sind Freunde.","ڤير زِند فرويندِه","نحن أصدقاء"),
+   I("Ich bin 25 Jahre alt.","إش بين فونفأونتسڤانتسيش يارِه ألت","عمري 25 سنة")
+  ]}
+ ],modes:DEF},
+{id:8,title:"الأسئلة الأساسية",sub:"Wo وWas وWie وغيرها",
+ intro:"أدوات الاستفهام وعبارات تنقذك عندما لا تفهم.",
+ rules:["{{Wo}} تعني \"أين\" (مكان ثابت)، و{{Woher}} \"من أين\"، و{{Wohin}} \"إلى أين\".","عندما لا تفهم، قل {{Noch einmal, bitte.}} بدلاً من الصمت."],
+ groups:[
+  {title:"أدوات الاستفهام",items:[
+   I("Wer?","ڤير؟","من؟"),I("Was?","ڤاس؟","ماذا؟"),I("Wo?","ڤو؟","أين؟"),I("Woher?","ڤوهير؟","من أين؟"),I("Wohin?","ڤوهين؟","إلى أين؟"),
+   I("Wann?","ڤان؟","متى؟"),I("Wie?","ڤي؟","كيف؟"),I("Warum?","ڤاروم؟","لماذا؟"),I("Wie viel?","ڤي فيل؟","كم؟"),I("Wie alt bist du?","ڤي ألت بِست دو؟","كم عمرك؟")
+  ]},
+  {title:"عبارات مفيدة",items:[
+   I("Ich verstehe nicht.","إش فرشتيهه نيشت","لا أفهم"),I("Noch einmal, bitte.","نوخ آينمال، بيتّه","مرة أخرى من فضلك"),I("Langsam, bitte.","لانغزام، بيتّه","ببطء من فضلك"),
+   I("Ich spreche ein bisschen Deutsch.","إش شبريشه آين بِسشن دويتش","أتكلم قليلاً من الألمانية"),I("Was bedeutet das?","ڤاس بِدويتِت داس؟","ماذا يعني هذا؟"),I("Wo ist die Toilette?","ڤو إست دي توالِتّه؟","أين الحمام؟")
+  ]}
+ ],modes:DEF},
+{id:9,title:"تصريف الأفعال المنتظمة",sub:"ich mache وdu machst وer macht",
+ intro:"في الألمانية يتغير آخر الفعل حسب الفاعل. خذ الفعل في صورته الأصلية مثل {{machen}}، واحذف {{-en}}، ثم أضف النهاية المناسبة.",
+ rules:["النهايات: {{ich -e}}، و{{du -st}}، و{{er/sie/es -t}}، و{{wir -en}}، و{{ihr -t}}، و{{sie/Sie -en}}.","إذا انتهى جذر الفعل بحرف {{t}} أو {{d}} نضيف {{e}} قبل النهاية: {{du arbeitest}}، {{er arbeitet}}.","بعض الأفعال تتغير فيها العين في {{du}} و{{er}} مثل {{sprechen}}: {{ich spreche}}، {{du sprichst}}، {{er spricht}}. احفظها كما هي.","الفعل يأتي في المركز الثاني من الجملة دائماً."],
+ groups:[
+  {title:"تصريف machen (يفعل)",items:[
+   I("ich mache","إش ماخه","أنا أفعل"),I("du machst","دو ماخست","أنت تفعل"),I("er macht","إير ماخت","هو يفعل"),I("sie macht","زي ماخت","هي تفعل"),
+   I("wir machen","ڤير ماخن","نحن نفعل"),I("ihr macht","إير ماخت","أنتم تفعلون"),I("sie machen","زي ماخن","هم يفعلون")
+  ]},
+  {title:"أفعال شائعة",items:[
+   I("wohnen","ڤوهنن","يسكن"),I("lernen","لِرنن","يتعلم"),I("kommen","كومّن","يأتي"),I("arbeiten","أربآيتن","يعمل"),
+   I("trinken","ترِنكن","يشرب"),I("spielen","شبيلن","يلعب"),I("sagen","زاغن","يقول"),I("sprechen","شبريشن","يتكلم")
+  ]},
+  {title:"جمل",items:[
+   I("Ich wohne in Tripolis.","إش ڤوهنه إن تريبوليس","أنا أسكن في طرابلس"),I("Du lernst Deutsch.","دو لِرنست دويتش","أنت تتعلم الألمانية"),
+   I("Er arbeitet in Berlin.","إير أربآيتِت إن برلين","هو يعمل في برلين"),I("Wir trinken Tee.","ڤير ترِنكن تيه","نحن نشرب الشاي"),
+   I("Ich spiele Fußball.","إش شبيله فوسبال","أنا ألعب كرة القدم"),I("Sie spricht Arabisch.","زي شبريشت أرابيش","هي تتكلم العربية")
+  ]}
+ ],modes:DEF},
+{id:10,title:"فعل haben والنفي",sub:"ich habe وkein وnicht",
+ intro:"فعل {{haben}} (يملك) يأتي بعد {{sein}} في الأهمية. وبعده نتعلم كيف نقول \"لا\" في الجملة.",
+ rules:["{{haben}} غير منتظم في {{du hast}} و{{er hat}}.","{{kein}} تنفي الأسماء: {{Ich habe kein Auto.}} (ليس عندي سيارة).","{{nicht}} تنفي الفعل أو الصفة أو المكان: {{Ich komme nicht aus Libyen.}}","{{ein}} للمذكر والمحايد، و{{eine}} للمؤنث. وهي أداة النكرة بمعنى \"واحد\" أو \"أي\". وللمذكر بعد haben تصبح {{einen}}: {{Ich habe einen Bruder.}}"],
+ groups:[
+  {title:"تصريف haben",items:[
+   I("ich habe","إش هابه","أنا أملك / عندي"),I("du hast","دو هاست","أنت تملك"),I("er hat","إير هات","هو يملك"),
+   I("wir haben","ڤير هابن","نحن نملك"),I("ihr habt","إير هابت","أنتم تملكون"),I("sie haben","زي هابن","هم يملكون")
+  ]},
+  {title:"أداة النكرة",items:[
+   I("ein Mann","آين مان","رجل"),I("eine Frau","آينه فراو","امرأة"),I("ein Kind","آين كِند","طفل"),I("ein Auto","آين آوتو","سيارة")
+  ]},
+  {title:"جمل ونفي",items:[
+   I("Ich habe Hunger.","إش هابه هونغر","أنا جائع"),I("Ich habe Durst.","إش هابه دورست","أنا عطشان"),I("Ich habe Zeit.","إش هابه تسآيت","عندي وقت"),
+   I("Ich habe einen Bruder.","إش هابه آينن برودر","عندي أخ"),I("Ich habe kein Auto.","إش هابه كاين آوتو","ليس عندي سيارة"),I("Ich habe keine Zeit.","إش هابه كاينه تسآيت","ليس عندي وقت"),
+   I("Das ist kein Buch.","داس إست كاين بوخ","هذا ليس كتاباً"),I("Ich bin nicht müde.","إش بين نيشت موده","أنا لست متعباً"),I("Ich komme nicht aus Deutschland.","إش كومّه نيشت آوس دويتشلاند","أنا لست من ألمانيا")
+  ]}
+ ],modes:DEF},
+{id:11,title:"الدول والمهن والعائلة",sub:"Libyen وLehrer وMutter",
+ intro:"كلمات تحتاجها في أي استمارة أو مقابلة: من أين أنت، وماذا تعمل، ومن هم أفراد عائلتك.",
+ rules:["نقول {{aus}} قبل الدولة: {{Ich komme aus Libyen.}} ونقول {{in}} قبل مكان السكن: {{Ich wohne in Tripolis.}}","للمهنة نقول {{Ich bin Lehrer.}} من غير أداة. وللمؤنث نضيف {{-in}}: {{Lehrerin}}، {{Ärztin}}.","{{mein}} تعني \"ي\" للمذكر والمحايد، و{{meine}} للمؤنث: {{mein Bruder}}، {{meine Mutter}}."],
+ groups:[
+  {title:"الدول",items:[
+   I("Libyen","ليبيين","ليبيا"),I("Deutschland","دويتشلاند","ألمانيا"),I("Ägypten","إغيپتن","مصر"),I("Tunesien","تونيزيين","تونس"),
+   I("Syrien","زوريين","سوريا"),I("Marokko","ماروكو","المغرب"),I("Algerien","ألغيريين","الجزائر"),I("die Türkei","دي تيركآي","تركيا")
+  ]},
+  {title:"اللغات",items:[
+   I("Arabisch","أرابيش","العربية"),I("Deutsch","دويتش","الألمانية"),I("Englisch","إنغليش","الإنجليزية"),I("Französisch","فرانتسوزيش","الفرنسية")
+  ]},
+  {title:"المهن",items:[
+   I("der Lehrer","دير ليرر","المعلم"),I("die Lehrerin","دي ليرِرين","المعلمة"),I("der Arzt","دير آرتست","الطبيب"),I("die Ärztin","دي إرتستين","الطبيبة"),
+   I("der Student","دير شتودنت","الطالب"),I("der Koch","دير كوخ","الطباخ"),I("der Fahrer","دير فارر","السائق"),I("der Verkäufer","دير فيركويفر","البائع"),I("der Ingenieur","دير إنجينيور","المهندس")
+  ]},
+  {title:"العائلة",items:[
+   I("die Familie","دي فاميليه","العائلة"),I("die Eltern","دي إلترن","الوالدان"),I("die Mutter","دي موتر","الأم"),I("der Vater","دير فاتر","الأب"),
+   I("der Bruder","دير برودر","الأخ"),I("die Schwester","دي شڤِستر","الأخت")
+  ]},
+  {title:"جمل",items:[
+   I("Was bist du von Beruf?","ڤاس بِست دو فون بيروف","ماذا تعمل؟"),I("Ich bin Lehrerin.","إش بين ليرِرين","أنا معلمة"),
+   I("Ich spreche Arabisch und Englisch.","إش شبريشه أرابيش أونت إنغليش","أتكلم العربية والإنجليزية"),
+   I("Meine Mutter ist Ärztin.","مآينه موتر إست إرتستين","أمي طبيبة"),I("Mein Bruder ist Student.","مآين برودر إست شتودنت","أخي طالب")
+  ]}
+ ],modes:DEF},
+{id:12,title:"الجمع",sub:"das Kind ← die Kinder",
+ intro:"للجمع في الألمانية أشكال كثيرة، ولا توجد قاعدة تغطيها كلها. الأفضل أن تحفظ الجمع مع كل كلمة جديدة.",
+ rules:["أداة الجمع هي {{die}} دائماً، مهما كان جنس الاسم.","النهايات الشائعة: {{-e}} مثل {{Tag ← Tage}}، و{{-(e)n}} مثل {{Frau ← Frauen}}، و{{-er}} مثل {{Kind ← Kinder}}، و{{-s}} مثل {{Auto ← Autos}}.","أحياناً تتحول {{a}} أو {{o}} أو {{u}} في الكلمة إلى {{ä}} أو {{ö}} أو {{ü}} مثل {{Bruder ← Brüder}}، {{Apfel ← Äpfel}}.","ستجد الجمع بجانب كل كلمة بعد علامة النقطة، واضغط السماعة لتسمع المفرد والجمع."],
+ groups:[{title:"المفرد والجمع",items:[
+  I("der Tag","دير تاغ ← دي تاغه","يوم",{ex:"die Tage",say:"der Tag, die Tage"}),
+  I("die Frau","دي فراو ← دي فراوِن","امرأة",{ex:"die Frauen",say:"die Frau, die Frauen"}),
+  I("das Kind","داس كِند ← دي كِندر","طفل",{ex:"die Kinder",say:"das Kind, die Kinder"}),
+  I("das Buch","داس بوخ ← دي بوشر","كتاب",{ex:"die Bücher",say:"das Buch, die Bücher"}),
+  I("der Apfel","دير أبفل ← دي إبفل","تفاحة",{ex:"die Äpfel",say:"der Apfel, die Äpfel"}),
+  I("das Auto","داس آوتو ← دي آوتوس","سيارة",{ex:"die Autos",say:"das Auto, die Autos"}),
+  I("die Lampe","دي لامبه ← دي لامبن","مصباح",{ex:"die Lampen",say:"die Lampe, die Lampen"}),
+  I("der Tisch","دير تِش ← دي تِشه","طاولة",{ex:"die Tische",say:"der Tisch, die Tische"}),
+  I("der Bruder","دير برودر ← دي بروودر","أخ",{ex:"die Brüder",say:"der Bruder, die Brüder"}),
+  I("die Schwester","دي شڤِستر ← دي شڤِسترن","أخت",{ex:"die Schwestern",say:"die Schwester, die Schwestern"}),
+  I("der Student","دير شتودنت ← دي شتودِنتن","طالب",{ex:"die Studenten",say:"der Student, die Studenten"}),
+  I("das Haus","داس هاوس ← دي هويزر","بيت",{ex:"die Häuser",say:"das Haus, die Häuser"})
+ ]}],
+ modes:[
+  {q:"de",a:"ex",prompt:"ما جمع هذه الكلمة؟"},
+  {q:"de",a:"ar",prompt:"ما معنى هذه الكلمة؟"},
+  {q:"ar",a:"de",prompt:"كيف تقولها بالألمانية مع الأداة؟"}
+ ]},
+{id:13,title:"ترتيب الجملة والأسئلة",sub:"Wo wohnst du؟ وWohnst du؟",
+ intro:"ترتيب الكلمات في الألمانية له قواعد ثابتة. إذا حفظت هذه الثلاث ستبني جملاً صحيحة وأسئلة كثيرة.",
+ rules:["الجملة الخبرية: الفعل في المركز الثاني دائماً: {{Ich lerne Deutsch.}} وإذا بدأنا بكلمة أخرى ينتقل الفاعل بعد الفعل: {{Heute lerne ich Deutsch.}}","سؤال بأداة استفهام: {{W-Wort + فعل + فاعل}}: {{Wo wohnst du?}}","سؤال جوابه نعم أو لا: يبدأ بالفعل: {{Wohnst du in Tripolis?}} وجوابه {{Ja,}} أو {{Nein,}}.","للربط نستعمل {{und}} و{{aber}} و{{oder}}، ولا تغيّر ترتيب الجملة بعدها.","{{Es gibt}} تعني \"يوجد\": {{Es gibt ein Café.}}"],
+ groups:[
+  {title:"الجملة الخبرية",items:[
+   I("Heute lerne ich Deutsch.","هويته لِرنه إش دويتش","اليوم أتعلم الألمانية"),I("Ich trinke Tee und Kaffee.","إش ترِنكه تيه أونت كافيه","أشرب الشاي والقهوة"),
+   I("Ich komme aus Libyen, aber ich wohne in Deutschland.","إش كومّه آوس ليبيين، آبر إش ڤوهنه إن دويتشلاند","أنا من ليبيا لكنني أسكن في ألمانيا")
+  ]},
+  {title:"أسئلة بأداة استفهام",items:[
+   I("Wo wohnst du?","ڤو ڤوهنست دو؟","أين تسكن؟"),I("Was machst du heute?","ڤاس ماخست دو هويته؟","ماذا تفعل اليوم؟"),I("Wann kommst du?","ڤان كومست دو؟","متى تأتي؟")
+  ]},
+  {title:"أسئلة نعم أو لا",items:[
+   I("Wohnst du in Tripolis?","ڤوهنست دو إن تريبوليس؟","هل تسكن في طرابلس؟"),I("Sprichst du Deutsch?","شبريشست دو دويتش؟","هل تتكلم الألمانية؟"),
+   I("Hast du Zeit?","هاست دو تسآيت؟","هل عندك وقت؟"),I("Ja, ich spreche Deutsch.","يا، إش شبريشه دويتش","نعم، أتكلم الألمانية"),
+   I("Nein, ich spreche kein Deutsch.","نآين، إش شبريشه كاين دويتش","لا، لا أتكلم الألمانية")
+  ]},
+  {title:"كلمات الربط",items:[
+   I("und","أونت","و"),I("aber","آبر","لكن"),I("oder","أودر","أو"),I("Es gibt ein Café.","إس غيبت آين كافيه","يوجد مقهى")
+  ]}
+ ],modes:DEF}
+,
+{id:14,title:"الألوان والصفات",sub:"rot وblau وgroß وklein",
+ intro:"الصفات تصف الأشياء: لونها وحجمها وحالتها. بعد الفعل {{sein}} تبقى الصفة كما هي ولا تتغير، سواء كان الاسم مذكراً أو مؤنثاً أو جمعاً.",
+ rules:["{{Das Auto ist rot.}} (السيارة حمراء) و{{Die Lampe ist rot.}} (المصباح أحمر): الصفة نفسها.","{{sehr}} تعني \"جداً\"، و{{zu}} تعني \"أكثر من اللازم\": {{sehr teuer}} (غالٍ جداً)، {{zu teuer}} (غالٍ أكثر مما ينبغي).","تعلّم الصفات في أزواج متضادة: {{groß}} و{{klein}}، {{neu}} و{{alt}}، {{gut}} و{{schlecht}}، {{teuer}} و{{billig}}، {{heiß}} و{{kalt}}، {{schnell}} و{{langsam}}.","{{ei}} في {{weiß}} تُنطق \"آي\"، و{{eu}} في {{neu}} و{{teuer}} تُنطق \"ؤي\"."],
+ groups:[
+  {title:"الألوان",items:[
+   I("rot","روت","أحمر"),I("blau","بلاو","أزرق"),I("grün","غرون","أخضر"),I("gelb","غيلب","أصفر"),I("schwarz","شڤارتس","أسود"),
+   I("weiß","ڤآيس","أبيض"),I("grau","غراو","رمادي"),I("braun","براون","بني"),I("orange","أورانجه","برتقالي"),I("rosa","روزا","وردي")
+  ]},
+  {title:"صفات شائعة",items:[
+   I("groß","غروس","كبير"),I("klein","كلآين","صغير"),I("neu","نوي","جديد"),I("alt","ألت","قديم"),I("gut","غوت","جيد"),
+   I("schlecht","شلِشت","سيئ"),I("schön","شون","جميل"),I("teuer","تويِر","غالٍ"),I("billig","بيليش","رخيص"),I("heiß","هآيس","حار / ساخن"),
+   I("kalt","كالت","بارد"),I("schnell","شنِل","سريع"),I("langsam","لانغزام","بطيء"),I("müde","موده","متعب"),I("glücklich","غلوكليش","سعيد")
+  ]},
+  {title:"جمل",items:[
+   I("Das Auto ist rot.","داس آوتو إست روت","السيارة حمراء"),I("Der Tisch ist groß.","دير تِش إست غروس","الطاولة كبيرة"),
+   I("Das Buch ist neu.","داس بوخ إست نوي","الكتاب جديد"),I("Das Wasser ist kalt.","داس ڤاسر إست كالت","الماء بارد"),
+   I("Ich bin müde.","إش بين موده","أنا متعب"),I("Das ist sehr teuer.","داس إست زير تويِر","هذا غالٍ جداً"),
+   I("Das Haus ist nicht klein.","داس هاوس إست نيشت كلآين","البيت ليس صغيراً"),I("Die Lampe ist schön.","دي لامبه إست شون","المصباح جميل")
+  ]}
+ ],modes:DEF},
+{id:15,title:"الوقت والساعة",sub:"Wie spät ist es؟ وhalb وViertel",
+ intro:"ستحتاج الساعة في المواعيد والمقابلات والمواصلات. الألمان يقولون الوقت بطريقتين: عادية في الكلام اليومي، ورسمية بالأرقام في القطارات والمواعيد الرسمية.",
+ rules:["للسؤال عن الساعة نقول {{Wie spät ist es?}} أو {{Wie viel Uhr ist es?}} والجواب يكون {{Es ist drei Uhr.}}","{{nach}} تعني \"بعد\" و{{vor}} تعني \"قبل\". فمثلاً {{zehn nach sieben}} تعني {{7:10}}، و{{fünf vor acht}} تعني {{7:55}}.","{{Viertel nach}} تعني \"وربع\"، و{{Viertel vor}} تعني \"إلا ربعاً\".","انتبه: {{halb vier}} تعني {{3:30}} وليس {{4:30}}. فكلمة {{halb}} تعني \"نصف الساعة التي قبل الساعة المذكورة\".","للموعد نقول {{um}}، فمثلاً {{um neun Uhr}} تعني \"في التاسعة\". وللمدة نقول {{von ... bis}} بمعنى \"من ... إلى\".","في الأوقات الرسمية نقول الساعة ثم الدقائق، فمثلاً {{14:30}} تُقرأ {{vierzehn Uhr dreißig}}."],
+ groups:[
+  {title:"السؤال",items:[
+   I("Wie spät ist es?","ڤي شبيت إست إس؟","كم الساعة الآن؟"),I("Wie viel Uhr ist es?","ڤي فيل أور إست إس؟","كم الساعة؟ (صيغة أخرى)")
+  ]},
+  {title:"الساعات",items:[
+   I("Es ist ein Uhr.","إس إست آين أور","الساعة 1:00"),I("Es ist drei Uhr.","إس إست درآي أور","الساعة 3:00"),I("Es ist fünf Uhr.","إس إست فونف أور","الساعة 5:00"),
+   I("Es ist sieben Uhr.","إس إست زيبن أور","الساعة 7:00"),I("Es ist neun Uhr.","إس إست نوين أور","الساعة 9:00"),I("Es ist zwölf Uhr.","إس إست تسڤولف أور","الساعة 12:00")
+  ]},
+  {title:"الربع والنصف والدقائق",items:[
+   I("Es ist halb vier.","إس إست هالب فير","الساعة 3:30"),I("Es ist Viertel nach fünf.","إس إست فيرتل ناخ فونف","الساعة 5:15"),
+   I("Es ist Viertel vor sechs.","إس إست فيرتل فور زِكس","الساعة 5:45"),I("Es ist zehn nach sieben.","إس إست تسين ناخ زيبن","الساعة 7:10"),
+   I("Es ist fünf vor acht.","إس إست فونف فور أخت","الساعة 7:55"),I("Es ist zwanzig nach drei.","إس إست تسڤانتسيش ناخ درآي","الساعة 3:20")
+  ]},
+  {title:"أوقات اليوم",items:[
+   I("der Morgen","دير مورغن","الصباح"),I("der Mittag","دير ميتاغ","الظهر"),I("der Nachmittag","دير ناخميتاغ","بعد الظهر"),I("der Abend","دير آبند","المساء"),I("die Nacht","دي ناخت","الليل"),
+   I("heute","هويته","اليوم"),I("morgen","مورغن","غداً"),I("gestern","غيستِرن","أمس"),I("die Stunde","دي شتونده","الساعة (مدة)"),I("die Minute","دي مينوته","الدقيقة"),I("die Uhr","دي أور","الساعة (الجهاز)")
+  ]},
+  {title:"مواعيد",items:[
+   I("Der Kurs beginnt um neun Uhr.","دير كورس بيغينت أوم نوين أور","الكورس يبدأ في التاسعة"),I("Wann beginnt der Kurs?","ڤان بيغينت دير كورس؟","متى يبدأ الكورس؟"),
+   I("Der Supermarkt ist von acht bis zwanzig Uhr geöffnet.","دير زوبرماركت إست فون أخت بيس تسڤانتسيش أور غيأوفنت","السوبرماركت مفتوح من 8 إلى 20"),
+   I("Ich habe um zehn Uhr Zeit.","إش هابه أوم تسين أور تسآيت","عندي وقت في العاشرة")
+  ]}
+ ],modes:DEF}
+];
+/* ترتيب تعليمي: الأفعال، haben والنفي، ترتيب الجملة، الدول والمهن، الألوان، الجمع، الوقت */
+(function(){
+  var order=[1,2,3,4,5,6,7,8,9,10,13,11,14,12,15], by={};
+  LESSONS.forEach(function(l){by[l.id]=l;});
+  var IC=["🔤","🔊","👋","🔢","📅","🏷️","🙋","❓","✏️","🎒","🧩","🌍","🎨","👥","⏰"];
+  var out=order.map(function(o,i){var l=by[o];l.id=i+1;l.ic=IC[i];return l;});
+  LESSONS.length=0;out.forEach(function(l){LESSONS.push(l);});
+})();
+
+/* ---------- Helpers ---------- */
+var KEY="deutsch-a1-progress-v2", mem={};
+function loadP(){try{var r=localStorage.getItem(KEY);return r?JSON.parse(r):mem;}catch(e){return mem;}}
+function saveP(p){mem=p;try{localStorage.setItem(KEY,JSON.stringify(p));}catch(e){}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function fmt(s){return esc(s).replace(/\{\{(.+?)\}\}/g,'<span class="de-inline" dir="ltr" lang="de">$1</span>');}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function allItems(l){var o=[];l.groups.forEach(function(g){g.items.forEach(function(x){o.push(x);});});return o;}
+var LAT={de:1,ex:1,noun:1,art:1};
+var PASS=75, NQ=8;
+var app=document.getElementById("app");
+var ICON_SPK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+var ICON_SPK_S='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
+var ICON_L='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
+var ICON_R='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+var ICON_OK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+
+var ICON_SH='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
+var toastT=null, warned=false;
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.className="show";clearTimeout(toastT);toastT=setTimeout(function(){t.className="";},3500);}
+var SUP=(function(){try{return !!(window.speechSynthesis&&typeof SpeechSynthesisUtterance!=="undefined");}catch(e){return false;}})();
+function spkHtml(say,label){
+  if(SUP){return '<button class="spk" type="button" data-say="'+esc(say)+'" aria-label="'+label+' '+esc(say)+'">'+ICON_SPK+'</button>';}
+  return '<a class="spk" href="https://translate.google.com/?sl=de&tl=ar&op=translate&text='+encodeURIComponent(say)+'" target="_blank" rel="noopener" aria-label="'+label+' '+esc(say)+' (يفتح Google Translate)">'+ICON_SPK+'</a>';
+}
+var VOICES=[], curU=null;
+function loadVoices(){try{VOICES=window.speechSynthesis.getVoices()||[];}catch(e){}}
+function pickVoice(){
+  var best=null;
+  for(var i=0;i<VOICES.length;i++){
+    var l=(VOICES[i].lang||"").replace("_","-").toLowerCase();
+    if(l.indexOf("de")!==0)continue;
+    if(l==="de-de"){return VOICES[i];}
+    if(!best){best=VOICES[i];}
+  }
+  return best;
+}
+function speak(text){
+  try{
+    var s=window.speechSynthesis;
+    if(!s||typeof SpeechSynthesisUtterance==="undefined"){toast("الصوت غير متاح في هذا المتصفح.");return;}
+    loadVoices();
+    var clean=String(text).replace(/\.\.\./g," ").replace(/\s*\/\s*/g," ").replace(/\s+/g," ").trim();
+    if(s.speaking||s.pending){s.cancel();}
+    var u=new SpeechSynthesisUtterance(clean);
+    u.lang="de-DE";u.rate=0.85;u.pitch=1;u.volume=1;
+    var v=pickVoice();
+    if(v){u.voice=v;u.lang=v.lang;}
+    else if(VOICES.length&&!warned){warned=true;toast("لا يوجد صوت ألماني على جهازك. ثبّته من إعدادات تحويل النص إلى كلام.");}
+    curU=u; /* يمنع حذف الكائن من الذاكرة قبل انتهاء النطق في Chrome */
+    u.onerror=function(ev){if(ev&&ev.error&&ev.error!=="canceled"&&ev.error!=="interrupted"){toast("تعذّر تشغيل الصوت. جرّب مرة أخرى.");}};
+    /* Chrome يتجاهل speak() إذا جاء مباشرة بعد cancel()، فنؤخره قليلاً */
+    setTimeout(function(){try{if(s.paused){s.resume();}s.speak(u);}catch(e){}},60);
+  }catch(e){toast("تعذّر تشغيل الصوت.");}
+}
+
+/* ---------- Share ---------- */
+function share(kind){
+  var url=(location.href||"").split("#")[0], web=/^https?:/i.test(url);
+  var text="تعلّم الألمانية من الصفر بالعربية: دروس قصيرة مع النطق بالحروف العربية والصوت وتمارين بعد كل درس.";
+  if(kind==="score"&&Q){text="حصلت على "+Q.score+" من "+Q.qs.length+" في درس «"+Q.l.title+"» ضمن تطبيق «ألمانية من الصفر». جرّب أنت أيضاً!";}
+  if(kind==="gscore"&&GQ){text="حصلت على "+GQ.score+" من "+GQ.qs.length+" في اختبار "+(GQ.kind==="h"?"الاستماع":"القراءة")+" ضمن نموذج امتحان غوته (Start Deutsch 1) في تطبيق «ألمانية من الصفر». جرّب أنت أيضاً!";}
+  if(web){text+="\n"+url;}
+  else{toast("هذه الصفحة غير مرفوعة على الإنترنت، فسيُرسل النص بدون رابط.");}
+  try{
+    if(navigator.share){navigator.share(web?{title:"ألمانية من الصفر",text:text,url:url}:{title:"ألمانية من الصفر",text:text}).catch(function(){});return;}
+  }catch(e){}
+  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+}
+
+
+/* ---------- Preferences, streak, celebration ---------- */
+function prefs(){try{return JSON.parse(localStorage.getItem("deutsch-pref")||"{}");}catch(e){return {};}}
+function setPref(k,v){var p=prefs();p[k]=v;try{localStorage.setItem("deutsch-pref",JSON.stringify(p));}catch(e){}}
+function applyPrefs(){
+  try{var p=prefs(),r=document.documentElement;
+    if(p.theme){r.setAttribute("data-theme",p.theme);}
+    if(p.fs){r.setAttribute("data-fs",p.fs);}
+  }catch(e){}
+}
+function curTheme(){
+  try{var t=document.documentElement.getAttribute("data-theme");if(t)return t;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}catch(e){return "light";}
+}
+function dstr(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function streakNow(p){
+  var s=p.streak;if(!s)return 0;
+  var t=new Date(),y=new Date(t.getTime()-864e5);
+  return (s.d===dstr(t)||s.d===dstr(y))?s.n:0;
+}
+function touchStreak(){
+  var p=loadP(),t=new Date(),y=new Date(t.getTime()-864e5),s=p.streak;
+  if(s&&s.d===dstr(t))return;
+  p.streak={d:dstr(t),n:(s&&s.d===dstr(y))?s.n+1:1};saveP(p);
+}
+function streakHtml(p){
+  var n=streakNow(p);
+  if(!n){return '<div class="streak">🔥 أنهِ تمريناً اليوم لتبدأ سلسلة أيامك</div>';}
+  return '<div class="streak">🔥 '+(n===1?"يوم واحد":(n<=10?n+" أيام متتالية":n+" يوماً متتالياً"))+'</div>';
+}
+function confetti(){
+  var c=["#E5A800","#DD0000","#111111","#1E7A4F","#F7D060"],h='<div class="confetti" aria-hidden="true">';
+  for(var i=0;i<26;i++){h+='<i style="left:'+(i*3.9+Math.random()*3).toFixed(1)+'%;background:'+c[i%c.length]+';animation-delay:'+(Math.random()*0.9).toFixed(2)+'s"></i>';}
+  return h+'</div>';
+}
+function groupHtml(g){
+  var it=g.items,N=8,h='<h3>'+esc(g.title)+'</h3><div class="list">';
+  if(it.length<=N+2){return h+it.map(itemHtml).join("")+'</div>';}
+  return h+it.slice(0,N).map(itemHtml).join("")+'</div><details class="more"><summary>عرض باقي الكلمات ('+(it.length-N)+')</summary><div class="list">'+it.slice(N).map(itemHtml).join("")+'</div></details>';
+}
+
+/* ---------- Views ---------- */
+function isDone(p,l){return (p[l.id]||0)>=PASS;}
+function showHome(){
+  var p=loadP(), done=LESSONS.filter(function(l){return isDone(p,l);}).length;
+  var next=LESSONS.filter(function(l){return !isDone(p,l);})[0];
+  var h='<div class="toprow"><p class="eyebrow">A1.1 · المستوى الأول</p><div class="tools"><button type="button" class="tbtn" data-theme-toggle="1" aria-label="تبديل الوضع الليلي">🌓</button><button type="button" class="tbtn" data-fs-cycle="1" aria-label="تغيير حجم الخط">أأ</button></div></div><h1>ألمانية من الصفر</h1>'+streakHtml(p)+
+   '<p class="lead">في المستوى الأول خمسة عشر درساً قصيراً تبدأ بالأبجدية. في كل كلمة نطقها بالحروف العربية ومعناها، وبعد كل درس تمرين من 8 أسئلة، وفي النهاية نموذج امتحان غوته.</p>'+
+   '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+LESSONS.length+'" aria-valuenow="'+done+'"><i style="width:'+(done/LESSONS.length*100)+'%"></i></div>'+
+   '<p class="barnote">أنجزت '+done+' من '+LESSONS.length+' دروس. تُحسب الدروس المنجزة عند نتيجة 75% فأكثر في التمرين.</p>';
+  var pool=[];LESSONS.forEach(function(l){if(l.id>2){allItems(l).forEach(function(x){pool.push(x);});}});
+  var wd=pool[Math.floor(Date.now()/864e5)%pool.length];
+  h+='<div class="wotd"><div class="wlabel">كلمة اليوم</div>'+itemHtml(wd)+'</div>';
+  var wn=wrongItems().length;
+  if(wn){h+='<a class="lesson review" href="#r"><span class="num">↻</span><span><h3>مراجعة الأخطاء</h3><p>'+wn+' كلمة تحتاج مراجعة</p></span>'+ICON_L+'</a>';}
+  if(next){h+='<a class="btn block" href="#l'+next.id+'">'+(done?"تابع: ":"ابدأ: ")+esc(next.title)+'</a>';}
+  else{h+='<p class="lead">أنهيت كل دروس المستوى الأول. جرّب الآن نموذج امتحان غوته في الأسفل، أو أعد أي تمرين للمراجعة.</p>';}
+  h+='<div class="lessons">';
+  LESSONS.forEach(function(l){
+    var d=isDone(p,l), best=p[l.id];
+    h+='<a class="lesson'+(d?" done":"")+'" href="#l'+l.id+'"><span class="num">'+(d?ICON_OK:l.ic)+'</span>'+
+       '<span><h3>'+esc(l.title)+'</h3><p>الدرس '+l.id+' · '+esc(l.sub)+(best!=null?" · أفضل نتيجة "+best+"%":"")+'</p></span>'+ICON_L+'</a>';
+  });
+  h+='</div><a class="lesson goethe" href="#g"><span class="num">G</span><span><h3>نموذج امتحان غوته · المستوى 1</h3><p>استماع وقراءة وكتابة ومحادثة بأسلوب Start Deutsch 1</p></span>'+ICON_L+'</a><button type="button" class="btn ghost block share" data-share="app">'+ICON_SH+' شارك التطبيق عبر واتساب</button><p class="foot">النطق بالحروف العربية تقريبي. اضغط على أيقونة الصوت لسماع الكلمة. إن لم يدعم متصفحك الصوت، تفتح الأيقونة نطق الكلمة في Google Translate (يلزم اتصال بالإنترنت). يُحفظ تقدمك في هذا المتصفح فقط.</p>';
+  app.innerHTML=h;
+}
+function wordBtn(w){
+  if(!SUP){return "";}
+  return ' <button type="button" class="wbtn" data-say="'+esc(w)+'" aria-label="استمع إلى كلمة المثال '+esc(w)+'">'+ICON_SPK_S+' '+esc(w)+'</button>';
+}
+function itemHtml(x){
+  var say=x.say||x.de;
+  var sub='<span class="ph">'+esc(x.ph)+'</span><span class="ar">'+esc(x.ar)+(x.wsay?wordBtn(x.wsay):(x.ex?' · <span class="de-inline" dir="ltr" lang="de">'+esc(x.ex)+'</span>':""))+'</span>';
+  return '<div class="item">'+spkHtml(say,"استمع إلى")+
+    '<div><div class="de" lang="de">'+esc(x.disp||x.de)+'</div><div class="sub">'+sub+'</div></div></div>';
+}
+function showLesson(id){
+  var l=LESSONS.filter(function(x){return x.id===id;})[0];
+  if(!l){location.hash="";return;}
+  var h='<a class="back" href="#">'+ICON_R+' كل الدروس</a><p class="eyebrow">الدرس '+l.id+' من '+LESSONS.length+'</p><h2>'+(l.ic?'<span class="hic">'+l.ic+'</span> ':"")+esc(l.title)+'</h2><p class="lead">'+fmt(l.intro)+'</p>';
+  if(l.rules&&l.rules.length){h+='<ul class="rules">'+l.rules.map(function(r){return "<li>"+fmt(r)+"</li>";}).join("")+"</ul>";}
+  l.groups.forEach(function(g){h+=groupHtml(g);});
+  h+='<div class="stack"><a class="btn block" href="#q'+l.id+'">ابدأ التمرين (8 أسئلة)</a><a class="btn ghost block" href="#">العودة إلى الدروس</a></div>';
+  app.innerHTML=h;
+}
+
+/* ---------- Quiz ---------- */
+var Q=null;
+function buildQuiz(l){
+  var items=allItems(l), modes=l.modes, out=[], used=[], idx=modes.map(function(){return 0;}), k=0, guard=0;
+  var pools=modes.map(function(m){return shuffle(items.filter(function(it){return (!m.filter||m.filter(it))&&it[m.q]!=null&&it[m.a]!=null;}));});
+  while(out.length<NQ&&guard++<200){
+    var mi=k%modes.length;k++;
+    var m=modes[mi],pool=pools[mi];
+    while(idx[mi]<pool.length&&used.indexOf(pool[idx[mi]])>-1){idx[mi]++;}
+    if(idx[mi]>=pool.length){continue;}
+    var it=pool[idx[mi]++];used.push(it);
+    var correct=it[m.a],opts;
+    if(m.fixed){opts=m.fixed.slice();}
+    else{
+      var seen={},others=[];
+      items.forEach(function(x){
+        if(x===it||(m.filter&&!m.filter(x))||x[m.a]==null||x[m.a]===correct||seen[x[m.a]])return;
+        seen[x[m.a]]=1;others.push(x[m.a]);
+      });
+      opts=shuffle([correct].concat(shuffle(others).slice(0,3)));
+    }
+    out.push({m:m,it:it,correct:correct,opts:opts});
+  }
+  return out;
+}
+function startQuiz(id){
+  var l=LESSONS.filter(function(x){return x.id===id;})[0];
+  if(!l){location.hash="";return;}
+  Q={l:l,qs:buildQuiz(l),i:0,score:0,done:false};
+  showQ();
+}
+function showQ(){
+  var q=Q.qs[Q.i], m=q.m, it=q.it;
+  var qLat=!!LAT[m.q];
+  var text=(m.q==="de"&&it.disp)?it.disp:it[m.q];
+  var say=(m.q==="ex")?it.ex:(m.q==="noun"?it.de:(m.q==="de"?(m.a==="ex"?it.de:(it.say||it.de)):null));
+  var aLat=!!LAT[m.a];
+  var h=(Q.review?'<a class="back" href="#">'+ICON_R+' كل الدروس</a>':'<a class="back" href="#l'+Q.l.id+'">'+ICON_R+' العودة إلى الدرس</a>')+
+   '<div class="qhead"><span>'+esc(Q.l.title)+'</span><span>سؤال '+(Q.i+1)+' من '+Q.qs.length+'</span></div>'+
+   '<div class="bar"><i style="width:'+((Q.i)/Q.qs.length*100)+'%"></i></div>'+
+   '<p class="qprompt">'+esc(m.prompt)+'</p>'+
+   '<div class="qbox"><div class="qtext'+(qLat?" lat":"")+'"'+(qLat?' lang="de"':"")+'>'+esc(text)+'</div>'+
+   (say?spkHtml(say,"استمع إلى"):"")+'</div>'+
+   '<div id="opts">'+q.opts.map(function(o,n){return '<button type="button" class="opt'+(aLat?" lat":"")+'" data-opt="'+n+'"'+(aLat?' lang="de"':"")+'>'+esc(o)+'</button>';}).join("")+'</div>'+
+   '<div class="fb" id="fb" aria-live="polite"></div><div id="nx"></div>';
+  app.innerHTML=h;
+  Q.done=false;
+}
+function answer(n){
+  if(!Q||Q.done)return;
+  var q=Q.qs[Q.i];Q.done=true;
+  var btns=document.querySelectorAll("#opts .opt"), fb=document.getElementById("fb"), ok=q.opts[n]===q.correct;
+  for(var i=0;i<btns.length;i++){
+    btns[i].disabled=true;
+    if(q.opts[i]===q.correct){btns[i].classList.add("good");}
+    else if(i===n){btns[i].classList.add("bad");}
+  }
+  recWrong(q.lid||Q.l.id,q.it.de,ok);
+  if(ok){Q.score++;fb.className="fb good";fb.textContent="صحيح";}
+  else{fb.className="fb bad";fb.textContent="الجواب الصحيح: "+q.correct;}
+  var last=Q.i>=Q.qs.length-1;
+  document.getElementById("nx").innerHTML='<button type="button" class="btn block" data-next="1">'+(last?"عرض النتيجة":"السؤال التالي")+'</button>';
+}
+function nextQ(){
+  if(!Q)return;
+  if(Q.i>=Q.qs.length-1){showResult();return;}
+  Q.i++;showQ();window.scrollTo(0,0);
+}
+function showResult(){
+  touchStreak();
+  if(Q.review){
+    var left=wrongItems().length;
+    app.innerHTML=(left?"":confetti())+'<a class="back" href="#">'+ICON_R+' كل الدروس</a><p class="eyebrow">نتيجة المراجعة</p>'+
+      '<div class="score">'+Q.score+' / '+Q.qs.length+'</div><p class="lead">'+(left?"بقي "+left+" كلمة تحتاج مراجعة. الكلمة التي تجيب عنها صحيحاً تُحذف من القائمة.":"أحسنت. لا توجد أخطاء متبقية.")+'</p><div class="stack">'+
+      (left?'<button type="button" class="btn block" data-rev="1">راجع مرة أخرى</button>':"")+'<a class="btn ghost block" href="#">كل الدروس</a></div>';
+    window.scrollTo(0,0);Q.done=true;return;
+  }
+  var pct=Math.round(Q.score/Q.qs.length*100), p=loadP(), pass=pct>=PASS;
+  if((p[Q.l.id]||0)<pct){p[Q.l.id]=pct;saveP(p);}
+  var nxt=LESSONS.filter(function(x){return x.id===Q.l.id+1;})[0];
+  var msg=pass?"🎉 أحسنت! أنجزت هذا الدرس.":(pct>=50?"قريب. راجع الدرس وأعد التمرين.":"راجع الدرس مرة أخرى، ثم أعد التمرين.");
+  var h=(pass?confetti():"")+'<a class="back" href="#">'+ICON_R+' كل الدروس</a><p class="eyebrow">نتيجة '+esc(Q.l.title)+'</p>'+
+   '<div class="score">'+Q.score+' / '+Q.qs.length+'</div><p class="lead">'+msg+'</p><div class="stack">'+
+   (pass&&nxt?'<a class="btn block" href="#l'+nxt.id+'">الدرس التالي: '+esc(nxt.title)+'</a>':"")+
+   '<button type="button" class="btn'+(pass&&nxt?" ghost":"")+' block" data-retry="1">إعادة التمرين</button>'+
+   '<a class="btn ghost block" href="#l'+Q.l.id+'">مراجعة الدرس</a><button type="button" class="btn ghost block share" data-share="score">'+ICON_SH+' شارك نتيجتك عبر واتساب</button></div>';
+  app.innerHTML=h;window.scrollTo(0,0);
+  Q.done=true;
+}
+
+/* ---------- Review mistakes ---------- */
+function wrongKeys(){var p=loadP();return (p.wrong&&p.wrong.length)?p.wrong:[];}
+function recWrong(lid,de,ok){
+  var p=loadP(), k=lid+"|"+de, w=(p.wrong||[]).slice(), i=w.indexOf(k);
+  if(ok){if(i<0){return;}w.splice(i,1);}
+  else{if(i>-1){return;}w.push(k);}
+  p.wrong=w;saveP(p);
+}
+function wrongItems(){
+  var out=[];
+  wrongKeys().forEach(function(k){
+    var n=k.indexOf("|"), lid=parseInt(k.slice(0,n),10), de=k.slice(n+1);
+    var l=LESSONS.filter(function(x){return x.id===lid;})[0];if(!l)return;
+    var it=allItems(l).filter(function(x){return x.de===de;})[0];if(it)out.push({l:l,it:it});
+  });
+  return out;
+}
+function startReview(){
+  var wi=shuffle(wrongItems()).slice(0,10), qs=[];
+  wi.forEach(function(w){
+    var l=w.l,it=w.it,items=allItems(l);
+    var ms=shuffle(l.modes.filter(function(m){return (!m.filter||m.filter(it))&&it[m.q]!=null&&it[m.a]!=null;}));
+    if(!ms.length)return;
+    var m=ms[0],correct=it[m.a],opts;
+    if(m.fixed){opts=m.fixed.slice();}
+    else{
+      var seen={},others=[];
+      items.forEach(function(x){
+        if(x===it||(m.filter&&!m.filter(x))||x[m.a]==null||x[m.a]===correct||seen[x[m.a]])return;
+        seen[x[m.a]]=1;others.push(x[m.a]);
+      });
+      opts=shuffle([correct].concat(shuffle(others).slice(0,3)));
+    }
+    qs.push({m:m,it:it,correct:correct,opts:opts,lid:l.id});
+  });
+  if(!qs.length){
+    app.innerHTML='<a class="back" href="#">'+ICON_R+' كل الدروس</a><h2>مراجعة الأخطاء</h2><p class="lead">لا توجد أخطاء للمراجعة الآن. أي كلمة تخطئ فيها في التمارين ستظهر هنا.</p><div class="stack"><a class="btn block" href="#">كل الدروس</a></div>';
+    return;
+  }
+  Q={l:{id:0,title:"مراجعة الأخطاء"},qs:qs,i:0,score:0,done:false,review:true};
+  showQ();
+}
+
+/* ---------- Goethe-style practice (Start Deutsch 1) ---------- */
+var RF=["Richtig · صح","Falsch · خطأ"];
+var GH=[
+ {txt:"Guten Tag, ich heiße Anna Schmidt. Ich komme aus Deutschland und ich wohne in Berlin.",q:"من أين تأتي آنا؟",opts:["Aus Berlin","Aus Deutschland","Aus Libyen"],a:1,
+  tr:"طاب يومك، اسمي آنا شميدت. أنا من ألمانيا وأسكن في برلين."},
+ {txt:"Das Brot kostet zwei Euro und die Milch kostet einen Euro.",q:"كم سعر الحليب؟",opts:["Ein Euro","Zwei Euro","Drei Euro"],a:0,
+  tr:"الخبز بيورو اثنين، والحليب بيورو واحد."},
+ {txt:"Heute ist Mittwoch. Der Deutschkurs beginnt am Donnerstag um neun Uhr.",q:"متى يبدأ كورس الألمانية؟",opts:["Am Mittwoch","Am Donnerstag","Am Freitag"],a:1,
+  tr:"اليوم الأربعاء. كورس الألمانية يبدأ يوم الخميس في الساعة التاسعة."},
+ {txt:"Mein Bruder ist zwanzig Jahre alt. Er ist Student und er wohnt in Tripolis.",q:"كم عمر الأخ؟",opts:["Zwölf","Zwanzig","Dreißig"],a:1,
+  tr:"أخي عمره عشرون سنة. هو طالب ويسكن في طرابلس."},
+ {txt:"Wie heißt du? Ich heiße Omar. Und du? Ich heiße Lena.",q:"ما اسم الفتاة؟",opts:["Omar","Lena","Anna"],a:1,
+  tr:"ما اسمك؟ اسمي عمر. وأنت؟ اسمي لينا."},
+ {txt:"Ich bin Koch und arbeite in einem Restaurant. Ich habe keine Kinder.",q:"ماذا يعمل المتحدث؟",opts:["Er ist Lehrer","Er ist Koch","Er ist Arzt"],a:1,
+  tr:"أنا طباخ وأعمل في مطعم. ليس عندي أطفال."},
+ {txt:"Entschuldigung, ich verstehe nicht. Noch einmal, bitte. Langsam, bitte.",q:"ماذا يطلب المتحدث؟",opts:["Er sagt Danke","Er bittet: noch einmal und langsam","Er sagt Auf Wiedersehen"],a:1,
+  tr:"عفواً، أنا لا أفهم. مرة أخرى من فضلك. ببطء من فضلك."},
+ {txt:"Meine Telefonnummer ist drei, vier, fünf, sechs, sieben.",q:"ما رقم الهاتف؟",opts:["34567","43567","35467"],a:0,
+  tr:"رقم هاتفي هو ثلاثة، أربعة، خمسة، ستة، سبعة."},
+ {txt:"Der Zug nach München fährt um zehn Uhr dreißig.",q:"متى يغادر القطار؟",opts:["Um 10.30 Uhr","Um 10.13 Uhr","Um 9.30 Uhr"],a:0,
+  tr:"القطار المتجه إلى ميونخ يغادر في الساعة العاشرة والنصف."},
+ {txt:"Das T-Shirt ist blau und kostet fünfzehn Euro.",q:"كم سعر التيشيرت؟",opts:["15 Euro","50 Euro","14 Euro"],a:0,
+  tr:"التيشيرت أزرق وسعره خمسة عشر يورو."},
+ {txt:"Ich habe zwei Brüder und eine Schwester. Meine Mutter ist Lehrerin.",q:"كم أخاً لدى المتحدث؟",opts:["Einen","Zwei","Drei"],a:1,
+  tr:"عندي أخوان وأخت. أمي معلمة."},
+ {txt:"Hallo, hier ist Peter. Ich habe heute keine Zeit. Wir treffen uns am Freitag um sechs Uhr.",q:"متى سيلتقيان؟",opts:["Heute","Am Freitag um 18 Uhr","Am Samstag"],a:1,
+  tr:"مرحباً، هنا بيتر. ليس عندي وقت اليوم. سنلتقي يوم الجمعة في الساعة السادسة."},
+ {txt:"Der Supermarkt ist von acht bis zwanzig Uhr geöffnet.",q:"متى يُغلق السوبرماركت؟",opts:["Um 18 Uhr","Um 20 Uhr","Um 8 Uhr"],a:1,
+  tr:"السوبرماركت مفتوح من الساعة 8 إلى الساعة 20."},
+ {txt:"Guten Abend. Ich möchte einen Kaffee und ein Wasser, bitte. Das macht vier Euro.",q:"كم يدفع الزبون؟",opts:["4 Euro","14 Euro","40 Euro"],a:0,
+  tr:"مساء الخير. أودّ قهوة وماء من فضلك. الحساب أربعة يورو."},
+ {txt:"Mein Name ist Fatima. Ich bin Ärztin und arbeite in Hamburg. Ich spreche Arabisch, Deutsch und Englisch.",q:"كم لغة تتكلم فاطمة؟",opts:["Zwei","Drei","Vier"],a:1,
+  tr:"اسمي فاطمة. أنا طبيبة وأعمل في هامبورغ. أتكلم العربية والألمانية والإنجليزية."}
+];
+var GL=[
+ {txt:"Hallo Karim,\nich heiße Julia und ich bin 23 Jahre alt. Ich komme aus Österreich, aber ich wohne in München. Ich bin Studentin und ich lerne Arabisch.\nAm Samstag habe ich Zeit. Kommst du?\nViele Grüße\nJulia",
+  q:"هل هذه الجملة صحيحة أم خطأ؟",st:"Julia ist 23 Jahre alt.",opts:RF,a:0,
+  tr:"مرحباً كريم، اسمي جوليا وعمري 23 سنة. أنا من النمسا لكنني أسكن في ميونخ. أنا طالبة وأتعلم العربية. يوم السبت عندي وقت. هل تأتي؟ تحياتي، جوليا."},
+ {txt:"Hallo Karim,\nich heiße Julia und ich bin 23 Jahre alt. Ich komme aus Österreich, aber ich wohne in München. Ich bin Studentin und ich lerne Arabisch.\nAm Samstag habe ich Zeit. Kommst du?\nViele Grüße\nJulia",
+  q:"هل هذه الجملة صحيحة أم خطأ؟",st:"Julia kommt aus Deutschland.",opts:RF,a:1,
+  tr:"جوليا من النمسا (Österreich) وليست من ألمانيا، لكنها تسكن في ميونخ."},
+ {txt:"Hallo Karim,\nich heiße Julia und ich bin 23 Jahre alt. Ich komme aus Österreich, aber ich wohne in München. Ich bin Studentin und ich lerne Arabisch.\nAm Samstag habe ich Zeit. Kommst du?\nViele Grüße\nJulia",
+  q:"هل هذه الجملة صحيحة أم خطأ؟",st:"Julia lernt Arabisch.",opts:RF,a:0,
+  tr:"جوليا تتعلم العربية. (Ich lerne Arabisch)"},
+ {txt:"Hallo Karim,\nich heiße Julia und ich bin 23 Jahre alt. Ich komme aus Österreich, aber ich wohne in München. Ich bin Studentin und ich lerne Arabisch.\nAm Samstag habe ich Zeit. Kommst du?\nViele Grüße\nJulia",
+  q:"هل هذه الجملة صحيحة أم خطأ؟",st:"Julia hat am Sonntag Zeit.",opts:RF,a:1,
+  tr:"لديها وقت يوم السبت (Samstag) وليس الأحد."},
+ {txt:"Bäckerei Müller\nMontag bis Freitag: 7.00–18.00 Uhr\nSamstag: 7.00–13.00 Uhr\nSonntag: geschlossen",
+  q:"متى يكون المخبز مغلقاً؟",opts:["Am Samstag","Am Sonntag","Am Freitag"],a:1,
+  tr:"مخبز مولر. من الاثنين إلى الجمعة من 7 إلى 18. السبت من 7 إلى 13. الأحد: مغلق (geschlossen)."},
+ {txt:"Deutschkurs A1 für Anfänger\nBeginn: 5. März\nMontag und Mittwoch, 18.00–20.00 Uhr\nPreis: 120 Euro",
+  q:"كم سعر الكورس؟",opts:["20 Euro","120 Euro","18 Euro"],a:1,
+  tr:"كورس ألمانية A1 للمبتدئين. البداية في 5 مارس. الاثنين والأربعاء من 18 إلى 20. السعر 120 يورو."},
+ {txt:"Wir suchen eine Verkäuferin.\nArbeit: fünf Tage pro Woche.\nBitte rufen Sie an: 0151 234 567",
+  q:"ماذا يجب على المهتمة أن تفعل؟",opts:["Anrufen","E-Mail schreiben","Ins Geschäft kommen"],a:0,
+  tr:"نبحث عن بائعة. العمل خمسة أيام في الأسبوع. الرجاء الاتصال بالرقم المذكور. (anrufen = يتصل)"},
+ {txt:"Achtung!\nHeute kein Wasser\nvon 9 bis 12 Uhr.",
+  q:"ماذا تقول اللافتة؟",opts:["Es gibt kein Wasser von 9 bis 12 Uhr","Das Wasser kostet 9 Euro","Das Wasser ist heiß"],a:0,
+  tr:"انتباه! لا يوجد ماء اليوم من الساعة 9 إلى 12."},
+ {txt:"Praxis Dr. Weber\nMontag, Mittwoch, Freitag: 9–12 Uhr\nDienstag, Donnerstag: 14–18 Uhr",
+  q:"متى تعمل العيادة يوم الثلاثاء؟",opts:["9–12 Uhr","14–18 Uhr","Geschlossen"],a:1,
+  tr:"عيادة الدكتور فيبر. الاثنين والأربعاء والجمعة من 9 إلى 12. الثلاثاء والخميس من 14 إلى 18."},
+ {txt:"Liebe Lisa,\nmorgen ist Samstag. Ich habe Zeit und ich möchte ins Kino gehen. Kommst du mit? Der Film beginnt um 20 Uhr.\nViele Grüße\nTom",
+  q:"هل هذه الجملة صحيحة أم خطأ؟",st:"Tom hat am Samstag Zeit.",opts:RF,a:0,
+  tr:"توم يقول إن غداً السبت وإن عنده وقتاً."},
+ {txt:"Liebe Lisa,\nmorgen ist Samstag. Ich habe Zeit und ich möchte ins Kino gehen. Kommst du mit? Der Film beginnt um 20 Uhr.\nViele Grüße\nTom",
+  q:"هل هذه الجملة صحيحة أم خطأ؟",st:"Der Film beginnt um 18 Uhr.",opts:RF,a:1,
+  tr:"الفيلم يبدأ في الساعة 20 وليس 18."},
+ {txt:"Liebe Lisa,\nmorgen ist Samstag. Ich habe Zeit und ich möchte ins Kino gehen. Kommst du mit? Der Film beginnt um 20 Uhr.\nViele Grüße\nTom",
+  q:"هل هذه الجملة صحيحة أم خطأ؟",st:"Tom schreibt an Lisa.",opts:RF,a:0,
+  tr:"الرسالة من توم إلى ليزا (Liebe Lisa)."},
+ {txt:"Café Sonne\nKaffee 2,50 €\nTee 2,00 €\nKuchen 3,50 €",
+  q:"كم سعر الشاي؟",opts:["2,00 €","2,50 €","3,50 €"],a:0,
+  tr:"مقهى الشمس. القهوة 2,50 يورو. الشاي 2,00 يورو. الكعك 3,50 يورو."},
+ {txt:"Zimmer zu vermieten\n2 Zimmer, 50 m²\nMiete: 400 Euro\nTel. 0176 555 123",
+  q:"كم الإيجار؟",opts:["50 Euro","400 Euro","555 Euro"],a:1,
+  tr:"غرفتان للإيجار، 50 متراً مربعاً. الإيجار 400 يورو. (Miete = إيجار)"},
+ {txt:"Achtung!\nRauchen verboten!",
+  q:"ماذا تعني اللافتة؟",opts:["Man darf hier nicht rauchen","Man darf hier essen","Hier ist ein Café"],a:0,
+  tr:"انتباه! التدخين ممنوع. (verboten = ممنوع)"}
+];
+var GP={
+ s:{eyebrow:"Schreiben · الكتابة",title:"الكتابة",
+  intro:"في هذا الجزء تملأ استمارة بمعلوماتك، ثم تكتب رسالة قصيرة من 20 إلى 30 كلمة تقريباً. لا يوجد تصحيح تلقائي هنا، فقارن كتابتك بالنموذج.",
+  rules:["ابدأ الرسالة بـ {{Hallo ...,}} أو {{Liebe ...,}} (لامرأة) أو {{Lieber ...,}} (لرجل).","اختم بـ {{Viele Grüße}} ثم اسمك.","أجب عن كل نقطة تُطلب منك، ولو بجملة قصيرة. الجمل البسيطة الصحيحة أفضل من الطويلة الخاطئة."],
+  groups:[{title:"الجزء الأول: كلمات الاستمارة",items:[
+   I("Vorname","فورنامه","الاسم الأول"),I("Nachname","ناخنامه","اسم العائلة"),I("Geburtsdatum","غبورتسداتوم","تاريخ الميلاد"),I("Geburtsort","غبورتسأورت","مكان الميلاد"),
+   I("Staatsangehörigkeit","شتاتسآنغيهوريشكآيت","الجنسية"),I("Wohnort","ڤوهنأورت","مكان السكن"),I("Telefonnummer","تيليفونمّر","رقم الهاتف"),
+   I("E-Mail","إيميل","البريد الإلكتروني"),I("Beruf","بيروف","المهنة"),I("Sprachen","شبراخن","اللغات")
+  ]}],
+  models:[
+   {title:"نموذج لملء الاستمارة",note:"",text:"Vorname: Ahmed\nNachname: Ali\nGeburtsdatum: 12.05.2000\nGeburtsort: Tripolis\nStaatsangehörigkeit: libysch\nWohnort: Tripolis\nTelefonnummer: 0911 234 567\nBeruf: Student\nSprachen: Arabisch, Englisch, Deutsch",
+    tr:"الاسم الأول: أحمد. اسم العائلة: علي. تاريخ الميلاد: 12.05.2000. مكان الميلاد: طرابلس. الجنسية: ليبي. مكان السكن: طرابلس. الهاتف. المهنة: طالب. اللغات: العربية والإنجليزية والألمانية."},
+   {title:"الجزء الثاني: رسالة قصيرة",note:"المطلوب: صديقك ماركوس يدعوك إلى حفلة يوم السبت. اكتب له أنك ستأتي، وماذا ستحضر معك، واسأل متى تبدأ الحفلة.",text:"Hallo Markus,\nvielen Dank für die Einladung. Ich komme gern am Samstag. Ich bringe Kuchen mit.\nWann beginnt die Party?\nViele Grüße\nAhmed",
+    tr:"مرحباً ماركوس، شكراً جزيلاً على الدعوة. سآتي بكل سرور يوم السبت. سأحضر كعكة معي. متى تبدأ الحفلة؟ تحياتي، أحمد."}
+  ]},
+ p:{eyebrow:"Sprechen · المحادثة",title:"المحادثة",
+  intro:"ثلاث مهام: تعرّف بنفسك، وحوّل كلمة مفتاحية إلى سؤال، وقدّم طلباً بسيطاً. اضغط على السماعة لتسمع الجملة، ثم كررها بصوت عال.",
+  rules:["الجزء الأول: قدّم نفسك بالترتيب: الاسم، العمر، البلد، مكان السكن، اللغات، المهنة، الهواية.","الجزء الثاني: تحصل على كلمة مثل {{Wohnort}} وتحوّلها إلى سؤال كامل.","الجزء الثالث: تطلب شيئاً بأدب وتضيف {{bitte}}."],
+  groups:[
+   {title:"1) قدّم نفسك",items:[
+    I("Ich heiße Ahmed.","إش هايسه أحمد","اسمي أحمد"),I("Ich bin 25 Jahre alt.","إش بين فونفأونتسڤانتسيش يارِه ألت","عمري 25 سنة"),
+    I("Ich komme aus Libyen.","إش كومّه آوس ليبيين","أنا من ليبيا"),I("Ich wohne in Tripolis.","إش ڤوهنه إن تريبوليس","أسكن في طرابلس"),
+    I("Ich spreche Arabisch und ein bisschen Deutsch.","إش شبريشه أرابيش أونت آين بِسشن دويتش","أتكلم العربية وقليلاً من الألمانية"),
+    I("Ich bin Student.","إش بين شتودنت","أنا طالب"),I("Mein Hobby ist Fußball.","مآين هوبي إست فوسبال","هوايتي كرة القدم")
+   ]},
+   {title:"2) حوّل الكلمة إلى سؤال",items:[
+    I("Wo wohnst du?","ڤو ڤوهنست دو؟","من كلمة Wohnort: أين تسكن؟"),I("Wie alt bist du?","ڤي ألت بِست دو؟","من كلمة Alter: كم عمرك؟"),
+    I("Was bist du von Beruf?","ڤاس بِست دو فون بيروف؟","من كلمة Beruf: ماذا تعمل؟"),I("Was ist dein Hobby?","ڤاس إست داين هوبي؟","من كلمة Hobby: ما هوايتك؟"),
+    I("Wie ist deine Telefonnummer?","ڤي إست داينه تيليفونمّر؟","من كلمة Telefon: ما رقم هاتفك؟"),I("Wann hast du Geburtstag?","ڤان هاست دو غبورتستاغ؟","من كلمة Geburtstag: متى عيد ميلادك؟"),
+    I("Woher kommst du?","ڤوهير كومست دو؟","من كلمة Land: من أين أنت؟")
+   ]},
+   {title:"3) اطلب بأدب",items:[
+    I("Ein Wasser, bitte.","آين ڤاسر، بيتّه","ماء من فضلك"),I("Noch einmal, bitte.","نوخ آينمال، بيتّه","مرة أخرى من فضلك"),I("Langsam, bitte.","لانغزام، بيتّه","ببطء من فضلك"),
+    I("Geben Sie mir bitte einen Stift.","غيبن زي مير بيتّه آينن شتيفت","أعطني قلماً من فضلك"),I("Die Rechnung, bitte.","دي ريشنونغ، بيتّه","الحساب من فضلك")
+   ]}
+  ],models:[]}
+};
+var GQ=null;
+function startG(k){GQ={kind:k,qs:(k==="h"?GH:GL),i:0,score:0,done:false,plays:0};showG();}
+function showG(){
+  var q=GQ.qs[GQ.i], isH=GQ.kind==="h";
+  var h='<a class="back" href="#g">'+ICON_R+' امتحان غوته</a>'+
+   '<div class="qhead"><span>'+(isH?"Hören · الاستماع":"Lesen · القراءة")+'</span><span>سؤال '+(GQ.i+1)+' من '+GQ.qs.length+'</span></div>'+
+   '<div class="bar"><i style="width:'+(GQ.i/GQ.qs.length*100)+'%"></i></div>';
+  if(isH){
+    if(SUP){h+='<div class="listen"><button class="spk" type="button" data-glisten="1" aria-label="استمع إلى النص">'+ICON_SPK+'</button><div id="lc">تسمع النص مرتين فقط كما في الامتحان. المتبقي: 2</div></div>';}
+    else{h+='<div class="listen">'+spkHtml(q.txt,"استمع إلى النص")+'<div>اضغط للاستماع.</div></div>';}
+  }
+  else{h+='<div class="gtext" lang="de">'+esc(q.txt)+'</div>';}
+  if(q.st){h+='<div class="gst" lang="de">'+esc(q.st)+'</div>';}
+  h+='<p class="qprompt">'+esc(q.q)+'</p><div id="opts">'+
+   q.opts.map(function(o,n){return '<button type="button" class="opt lat" data-gopt="'+n+'">'+esc(o)+'</button>';}).join("")+
+   '</div><div class="fb" id="fb" aria-live="polite"></div><div id="rv"></div><div id="nx"></div>';
+  app.innerHTML=h;
+  GQ.done=false;
+}
+function gAnswer(n){
+  if(!GQ||GQ.done)return;
+  var q=GQ.qs[GQ.i];GQ.done=true;
+  var btns=document.querySelectorAll("#opts .opt"), fb=document.getElementById("fb"), ok=(n===q.a);
+  for(var i=0;i<btns.length;i++){
+    btns[i].disabled=true;
+    if(i===q.a){btns[i].classList.add("good");}
+    else if(i===n){btns[i].classList.add("bad");}
+  }
+  if(ok){GQ.score++;fb.className="fb good";fb.textContent="صحيح";}
+  else{fb.className="fb bad";fb.textContent="الجواب الصحيح: "+q.opts[q.a];}
+  var rv=document.getElementById("rv");
+  if(GQ.kind==="h"){rv.innerHTML='<div class="reveal"><div class="de" lang="de">'+esc(q.txt)+'</div><div class="ar">'+esc(q.tr)+'</div></div>';}
+  else{rv.innerHTML='<div class="reveal"><div class="ar">'+esc(q.tr)+'</div></div>';}
+  var last=GQ.i>=GQ.qs.length-1;
+  document.getElementById("nx").innerHTML='<button type="button" class="btn block" data-gnext="1">'+(last?"عرض النتيجة":"السؤال التالي")+'</button>';
+}
+function gNext(){
+  if(!GQ)return;
+  if(GQ.i>=GQ.qs.length-1){gResult();return;}
+  GQ.i++;GQ.plays=0;showG();window.scrollTo(0,0);
+}
+function gResult(){
+  touchStreak();
+  var pct=Math.round(GQ.score/GQ.qs.length*100), p=loadP(), key="g"+GQ.kind, pass=pct>=60;
+  if((p[key]||0)<pct){p[key]=pct;saveP(p);}
+  var msg=pass?"🎉 ممتاز! هذه نتيجة تكفي للنجاح في هذا الجزء.":(pct>=40?"قريب. راجع دروس المستوى الأول وأعد المحاولة.":"راجع دروس المستوى الأول ثم أعد المحاولة.");
+  var h=(pass?confetti():"")+'<a class="back" href="#g">'+ICON_R+' امتحان غوته</a><p class="eyebrow">'+(GQ.kind==="h"?"نتيجة الاستماع":"نتيجة القراءة")+'</p>'+
+   '<div class="score">'+GQ.score+' / '+GQ.qs.length+'</div><p class="lead">'+msg+'</p><div class="stack">'+
+   '<button type="button" class="btn block" data-gretry="1">إعادة المحاولة</button>'+
+   '<a class="btn ghost block" href="#g">العودة إلى أجزاء الامتحان</a>'+
+   '<button type="button" class="btn ghost block share" data-share="gscore">'+ICON_SH+' شارك نتيجتك عبر واتساب</button></div>';
+  app.innerHTML=h;window.scrollTo(0,0);
+  GQ.done=true;
+}
+function showGoethe(){
+  var p=loadP();
+  var parts=[
+   ["h","H","Hören · الاستماع","15 سؤالاً · تسمع كل نص مرتين فقط ثم تجيب",p.gh],
+   ["l","L","Lesen · القراءة","15 سؤالاً · رسائل ولافتات وإعلانات وأسعار",p.gl],
+   ["s","S","Schreiben · الكتابة","استمارة ورسالة قصيرة مع نموذج جواب",null],
+   ["p","P","Sprechen · المحادثة","تقديم النفس وأسئلة وطلبات مع نطق",null]
+  ];
+  var h='<a class="back" href="#">'+ICON_R+' كل الدروس</a><p class="eyebrow">غوته · Start Deutsch 1</p><h2>نموذج امتحان المستوى الأول</h2>'+
+   '<p class="lead">يتكون امتحان Start Deutsch 1 من أربعة أجزاء: الاستماع والقراءة والكتابة والمحادثة. جرّب هنا كل جزء بعد أن تنهي دروس المستوى الأول. تحتاج إلى 60% تقريباً للنجاح.</p>'+
+   '<p class="note">هذه أسئلة تدريبية كتبتها لهذا التطبيق بنفس أسلوب الامتحان ومستواه، وليست من أسئلة معهد غوته الرسمية. للتدرب على النماذج الرسمية ابحث في موقع Goethe-Institut عن Start Deutsch 1 Übungssatz.</p><div class="lessons">';
+  parts.forEach(function(x){
+    var d=(x[4]!=null&&x[4]>=60);
+    h+='<a class="lesson'+(d?" done":"")+'" href="#g'+x[0]+'"><span class="num">'+(d?ICON_OK:x[1])+'</span>'+
+       '<span><h3>'+esc(x[2])+'</h3><p>'+esc(x[3])+(x[4]!=null?" · أفضل نتيجة "+x[4]+"%":"")+'</p></span>'+ICON_L+'</a>';
+  });
+  h+='</div>';
+  app.innerHTML=h;
+}
+function showPractice(k){
+  var l=GP[k];
+  if(!l){location.hash="#g";return;}
+  var h='<a class="back" href="#g">'+ICON_R+' امتحان غوته</a><p class="eyebrow">'+esc(l.eyebrow)+'</p><h2>'+esc(l.title)+'</h2><p class="lead">'+fmt(l.intro)+'</p>';
+  if(l.rules&&l.rules.length){h+='<ul class="rules">'+l.rules.map(function(r){return "<li>"+fmt(r)+"</li>";}).join("")+"</ul>";}
+  l.groups.forEach(function(g){h+=groupHtml(g);});
+  (l.models||[]).forEach(function(m){
+    h+='<h3>'+esc(m.title)+'</h3>'+(m.note?'<p class="note">'+esc(m.note)+'</p>':"")+
+      '<div class="list"><div class="item">'+spkHtml(m.text,"استمع إلى")+'<div><div class="mtxt" lang="de">'+esc(m.text)+'</div><div class="sub"><span class="ar">'+esc(m.tr)+'</span></div></div></div></div>';
+  });
+  h+='<div class="stack"><a class="btn ghost block" href="#g">العودة إلى أجزاء الامتحان</a></div>';
+  app.innerHTML=h;
+}
+
+/* ---------- Events and routing ---------- */
+document.addEventListener("click",function(e){
+  var wb=e.target.closest?e.target.closest(".wbtn"):null;
+  if(wb){speak(wb.getAttribute("data-say"));return;}
+  var row=e.target.closest?e.target.closest(".item"):null;
+  if(row){var sb=row.querySelector("[data-say]");if(sb){speak(sb.getAttribute("data-say"));return;}}
+  var t=e.target.closest?e.target.closest("button"):null;
+  if(!t)return;
+  if(t.hasAttribute("data-share")){share(t.getAttribute("data-share"));return;}
+  if(t.hasAttribute("data-theme-toggle")){setPref("theme",curTheme()==="dark"?"light":"dark");applyPrefs();return;}
+  if(t.hasAttribute("data-fs-cycle")){var o=["m","l","xl"],cur=prefs().fs||"m";setPref("fs",o[(o.indexOf(cur)+1)%3]);applyPrefs();return;}
+  if(t.hasAttribute("data-rev")){startReview();window.scrollTo(0,0);return;}
+  if(t.hasAttribute("data-glisten")&&GQ){
+    var gd=GQ.done;
+    if(!gd&&(GQ.plays||0)>=2){toast("انتهت مرتا الاستماع. أجب الآن.");return;}
+    speak(GQ.qs[GQ.i].txt);
+    if(!gd){GQ.plays=(GQ.plays||0)+1;var lc=document.getElementById("lc");if(lc){lc.textContent=GQ.plays>=2?"انتهت مرتا الاستماع.":"تسمع النص مرتين فقط كما في الامتحان. المتبقي: "+(2-GQ.plays);}}
+    return;
+  }
+  if(t.hasAttribute("data-gopt")){gAnswer(parseInt(t.getAttribute("data-gopt"),10));return;}
+  if(t.hasAttribute("data-gnext")){gNext();return;}
+  if(t.hasAttribute("data-gretry")&&GQ){startG(GQ.kind);window.scrollTo(0,0);return;}
+  if(t.hasAttribute("data-say")){speak(t.getAttribute("data-say"));return;}
+  if(t.hasAttribute("data-opt")){answer(parseInt(t.getAttribute("data-opt"),10));return;}
+  if(t.hasAttribute("data-next")){nextQ();return;}
+  if(t.hasAttribute("data-retry")&&Q){startQuiz(Q.l.id);window.scrollTo(0,0);}
+});
+function route(){
+  var h=(location.hash||"").replace("#",""), m;
+  if((m=h.match(/^l(\d+)$/))){showLesson(parseInt(m[1],10));}
+  else if((m=h.match(/^q(\d+)$/))){startQuiz(parseInt(m[1],10));}
+  else if(h==="g"){showGoethe();}
+  else if(h==="r"){startReview();}
+  else if((m=h.match(/^g([hl])$/))){startG(m[1]);}
+  else if((m=h.match(/^g([sp])$/))){showPractice(m[1]);}
+  else{showHome();}
+  try{window.scrollTo(0,0);}catch(e){}
+}
+window.addEventListener("hashchange",route);
+try{if(window.speechSynthesis){loadVoices();window.speechSynthesis.onvoiceschanged=loadVoices;}}catch(e){}
+applyPrefs();
+route();
+})();
+</script>
+
+<script>if("serviceWorker"in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script></body></html>
